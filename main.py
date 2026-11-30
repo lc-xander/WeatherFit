@@ -19,3 +19,18 @@ openmeteo = openmeteo_requests.Client(
     session=retry_session
 )
 print("conectado")
+
+url = "https://api.open-meteo.com/v1/forecast"
+params = {
+    "latitude": 19.5312,
+    "longitude": -96.9159,
+    "hourly": [
+        "temperature_2m",
+        "apparent_temperature",
+        "precipitation_probability"
+    ],
+    "timezone": "America/Mexico_city"
+}
+
+responses = openmeteo.weather_api(url, params=params)
+response = responses[0]
