@@ -29,7 +29,7 @@ params = {
         "apparent_temperature",
         "precipitation_probability"
     ],
-    "timezone": "America/Mexico_city"
+    "timezone": "GMT"
 }
 
 responses = openmeteo.weather_api(url, params=params)
