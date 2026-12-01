@@ -31,7 +31,7 @@ params = {
         "apparent_temperature",
         "precipitation_probability"
     ],
-    "timezone": "GMT"
+    "timezone": "auto"
 }
 
 responses = openmeteo.weather_api(url, params=params)
@@ -49,8 +49,8 @@ first_hour = datetime.fromtimestamp(
     timestamp,
     tz=timezone.utc
 )
-print("forecast tim:", first_hour)
-
-print("temperature: ", temperatures[0])
-print("feels like: ", feelsLike[0])
-print("rain prob:", rainProb[0])
+for i in range(5):
+    print(f"tim: {i}")
+    print("temp:", temperatures[i])
+    print("feels lik:", feelsLike[i])
+    print("rainprob:", rainProb[i])
