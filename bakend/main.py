@@ -1,9 +1,12 @@
+from fastapi import FastAPI
 from weather import forcastget
 
-data = forcastget()
+app = FastAPI()
 
-print("yo bro i received that")
-print(data["forcast"])
+@app.get("/")
+def home():
+    return {"message": "weatherfit working my man"} 
 
-print("max temp is", data["maxTemp"])
-print("max rain prob is", data["maxRain"])
+@app.get("/weather")
+def weather():
+    return forcastget()
