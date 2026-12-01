@@ -37,7 +37,7 @@ params = {
 responses = openmeteo.weather_api(url, params=params)
 response = responses[0]
 
-#data as variables
+#timing
 hourly = response.Hourly()
 temperatures = hourly.Variables(0).ValuesAsNumpy()
 feelsLike = hourly.Variables(1).ValuesAsNumpy()
@@ -49,8 +49,20 @@ first_hour = datetime.fromtimestamp(
     timestamp,
     tz=timezone.utc
 )
+#lists
+weather = {
+    "temperature": float(temperatures[0]),
+    "feelsLike": float(feelsLike[0]),
+    "rainProb": float(rainProb[0])
+}
+#forecasts
+forcast = []
 for i in range(5):
-    print(f"tim: {i}")
-    print("temp:", temperatures[i])
-    print("feels lik:", feelsLike[i])
-    print("rainprob:", rainProb[i])
+    weather = {
+        "temperature": float(temperatures[i]),
+        "feelsLike": float(feelsLike[i]),
+        "rainProb": float(rainProb[i])
+    }
+    forcast.append(weather)
+
+print(forcast)
