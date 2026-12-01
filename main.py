@@ -2,6 +2,8 @@ import openmeteo_requests
 import pandas as pd
 import requests_cache
 from retry_requests import retry
+from datetime import datetime, timezone
+
 
 #requeriments(api docs said that)
 cache_session = requests_cache.CachedSession(
@@ -40,6 +42,14 @@ hourly = response.Hourly()
 temperatures = hourly.Variables(0).ValuesAsNumpy()
 feelsLike = hourly.Variables(1).ValuesAsNumpy()
 rainProb = hourly.Variables(2).ValuesAsNumpy()
+
+hourly= response.Hourly()
+timestamp = hourly.Time()
+first_hour = datetime.fromtimestamp(
+    timestamp,
+    tz=timezone.utc
+)
+print("forecast tim:", first_hour)
 
 print("temperature: ", temperatures[0])
 print("feels like: ", feelsLike[0])
