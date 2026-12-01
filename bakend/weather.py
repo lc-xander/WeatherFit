@@ -66,3 +66,6 @@ def forcastget():
         "maxTemp": maxTemp,
         "maxRain": maxRain
     }
+if __name__ == "__main__":
+    data = forcastget()
+    print(data)
