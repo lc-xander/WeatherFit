@@ -34,3 +34,10 @@ params = {
 
 responses = openmeteo.weather_api(url, params=params)
 response = responses[0]
+
+hourly = response.Hourly()
+
+temperatures = hourly.Variables(0).ValuesAsNumpy()
+
+print("temperature is", temperatures)
+print("fisrt temperature is", temperatures[0])
