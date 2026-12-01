@@ -35,9 +35,12 @@ params = {
 responses = openmeteo.weather_api(url, params=params)
 response = responses[0]
 
+#data as variables
 hourly = response.Hourly()
-
 temperatures = hourly.Variables(0).ValuesAsNumpy()
+feelsLike = hourly.Variables(1).ValuesAsNumpy()
+rainProb = hourly.Variables(2).ValuesAsNumpy()
 
-print("temperature is", temperatures)
-print("fisrt temperature is", temperatures[0])
+print("temperature: ", temperatures[0])
+print("feels like: ", feelsLike[0])
+print("rain prob:", rainProb[0])
