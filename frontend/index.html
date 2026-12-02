@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Clarity+City:ital,wght@0,100..900;1,100..900&family=Redaction+35:ital,wght@0,400;0,700;1,400&family=Varela&display=swap" rel="stylesheet">
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>WeatherFit</title>
         <link rel="stylesheet" href="style.css">
 
     </head>
     <body>
+        <div id="principal">
         <header>
             <h1>WeatherFit</h1>
             <p>Make a fit, matching with weather</p>
@@ -19,8 +23,13 @@
                 <p id="feelslike">feels like: -- C</p>
             </section>
             <section id="forecast">
-                <h2>forecast</h2>
-                <div id="recommendations"></div>
+                <h2>Forecast</h2>
+                <div id="forecast-container"></div>
+            </section>
+
+            <section id="recommendations">
+                <h2>Recommendations</h2>
+                <div id="recommendations-container"></div>
             </section>
             <section id="ai">
                 <h2>RainAI</h2>
@@ -29,4 +38,5 @@
         </main>
         <script src="app.js"></script>
     </body>
+    </div>
 </html>
