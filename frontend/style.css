@@ -1,4 +1,6 @@
-
+* {
+    box-sizing: border-box;
+}
 html,
 body {
     min-height: 100%;
@@ -11,4 +13,40 @@ body {
     background-repeat: no-repeat;
     background-attachment: fixed;
     padding: 2rem;
+    font-family: Varela, sans-serif;
+    color: white;
+}
+h1{
+    font-family: "Redaction 35", serif;
+    transition: cubic-bezier(0.165, 0.84, 0.44, 1);
+    transition-duration: 250ms;
+}
+h1:hover{
+    color: #d3d3d3;
+    transform: scale(1.05);
+}
+header {
+    background-color: oklch(24.53% 0.0546 300.02);
+    width: 100%;
+    display: grid;
+    justify-items: center;
+    padding: 1rem 0;
+    border-radius: 1.5rem;
+}
+main {
+    max-width: 900px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+h2{
+    font-family: "Clarity City", sans-serif;
+    font-weight: 500;
+}
+section {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    padding: 2rem;
+    margin: 1rem 0;
+    border-radius: 1.5rem;
 }
