@@ -5,3 +5,4 @@ async function getWeather(params) {
 
     console.log(data)
 }
+getWeather();
