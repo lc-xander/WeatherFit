@@ -19,7 +19,7 @@ async function getWeather() {
         card.classList.add("forecast-card");
 
         card.innerHTML = `
-            <h3>Hour ${index + 1}</h3>
+            <h3>${hour.hour}</h3>
             <p>${hour.temperature.toFixed(1)} °C</p>
             <p>Feels like: ${hour.feelsLike.toFixed(1)} °C</p>
             <p>Rain: ${hour.rainProb}%</p>

@@ -42,6 +42,7 @@ def forcastget():
     rainProb = hourly.Variables(2).ValuesAsNumpy()
 
     hourly= response.Hourly()
+    times = response.Hourly().Time()
     timestamp = hourly.Time()
     first_hour = datetime.fromtimestamp(
         timestamp,
@@ -56,6 +57,7 @@ def forcastget():
             "feelsLike": float(feelsLike[i]),
             "rainProb": float(rainProb[i])
         }
+        "hour": datetime.fromtimestamp(times[i]).strftime("%H:%M"),
         forcast.append(weather)
 
     maxTemp = max(hour["temperature"] for hour in forcast )
