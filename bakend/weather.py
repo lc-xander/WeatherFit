@@ -1,8 +1,8 @@
 import openmeteo_requests
 import requests_cache
 from retry_requests import retry
-from datetime import datetime, timezone
-
+from datetime import datetime, timedelta, timezone
+import time
 def forcastget():
 
     #requeriments(api docs said that)
@@ -41,24 +41,35 @@ def forcastget():
     feelsLike = hourly.Variables(1).ValuesAsNumpy()
     rainProb = hourly.Variables(2).ValuesAsNumpy()
 
-    hourly= response.Hourly()
-    timestamp = hourly.Time()
-    first_hour = datetime.fromtimestamp(
-        timestamp,
-        tz=timezone.utc
-    )
     #lists
     #forecasts
-    times = response.Hourly().Time()
-    interval = response.Hourly().Interval()
+    # Obtener tiempos
+    times = hourly.Time()
+    interval = hourly.Interval()
 
+    # Zona horaria
+    utc_offset = response.UtcOffsetSeconds()
+    local_timezone = timezone(timedelta(seconds=utc_offset))
+
+    # Calcular hora actual
+    current_timestamp = int(time.time())
+
+    start_index = max(
+    0,
+    (current_timestamp - times) // interval + 1
+)
+
+    # Forecast
     forcast = []
-
-    for i in range(5):
+    end_index = min(start_index + 5, len(temperatures))
+    for i in range(start_index, end_index):
         timestamp = times + (i * interval)
 
         weather = {
-            "hour": datetime.fromtimestamp(timestamp).strftime("%H:%M"),
+            "hour": datetime.fromtimestamp(
+                timestamp,
+                tz=local_timezone
+            ).strftime("%H:%M"),
             "temperature": float(temperatures[i]),
             "feelsLike": float(feelsLike[i]),
             "rainProb": float(rainProb[i])
