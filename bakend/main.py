@@ -22,7 +22,7 @@ def home():
 
 @app.get("/weather")
 def weather():
-    data = forcastget
+    data = forcastget()
     ai_response = getai(data)
 
     return {
