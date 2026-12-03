@@ -3,11 +3,10 @@ async function getWeather(params) {
     const temp = document.getElementById("temp");
     const feelslike = document.getElementById("feelslike");
     const data = await response.json();
-    
-    temp.textContent = `${data.forcast[0].temperature.toFixed(1)} °C`;
-    feelsLike.textContent =
-    `Feels like: ${data.forcast[0].feelsLike.toFixed(1)} °C`;
-
     console.log(data)
+    temp.textContent = `${data.forcast[0].temperature.toFixed(1)} °C`;
+    feelslike.textContent = `Feels like: ${data.forcast[0].feelsLike.toFixed(1)} °C`;
+
+    
 }
 getWeather();
