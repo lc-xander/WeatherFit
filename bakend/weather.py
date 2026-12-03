@@ -53,12 +53,13 @@ def forcastget():
     forcast = []
     for i in range(5):
         weather = {
+            "hour": datetime.fromtimestamp(times[i]).strftime("%H:%M"),
             "temperature": float(temperatures[i]),
             "feelsLike": float(feelsLike[i]),
             "rainProb": float(rainProb[i])
         }
-        "hour": datetime.fromtimestamp(times[i]).strftime("%H:%M"),
-        forcast.append(weather)
+
+        forecast.append(weather)
 
     maxTemp = max(hour["temperature"] for hour in forcast )
     maxRain = max(hour["rainProb"] for hour in forcast)
