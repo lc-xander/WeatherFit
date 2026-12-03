@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from weather import forcastget
+from ai import getai
 
 app = FastAPI()
 
@@ -21,4 +22,10 @@ def home():
 
 @app.get("/weather")
 def weather():
-    return forcastget()
+    data = forcastget
+    ai_response = getai(data)
+
+    return {
+        "weather": data,
+        "ai": ai_response
+    }
