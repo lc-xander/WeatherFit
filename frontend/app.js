@@ -8,14 +8,14 @@ async function getWeather() {
 
     const data = await response.json();
 
-    const airesponse = document.getElementById("ai-response")
+    const airesponse = document.getElementById("recommendations-container")
 
     airesponse.textContent = data.ai
 
-    temp.textContent = `${data.forcast[0].temperature.toFixed(1)} °C`;
-    feelslike.textContent = `Feels like: ${data.forcast[0].feelsLike.toFixed(1)} °C`;
+    temp.textContent = `${data.weather.forcast[0].temperature.toFixed(1)} °C`;
+    feelslike.textContent = `Feels like: ${data.weather.forcast[0].feelsLike.toFixed(1)} °C`;
 
-    data.forcast.forEach((hour, index) => {
+    data.weather.forcast.forEach((hour, index) => {
         const card = document.createElement("div");
 
         card.classList.add("forecast-card");
