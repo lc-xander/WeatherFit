@@ -1,1 +1,16 @@
-bakend/.env
+# Environment variables
+.env
+**/.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Cache
+.cache.sqlite
+**/.cache.sqlite
+
+# Editor
+.vscode/
