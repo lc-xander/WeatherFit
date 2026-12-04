@@ -1,0 +1,3 @@
+I got an idea for an app, what if you could know what to wear, without thinking about weather and current conditions, thats why i made weatherfit, an website that checks the current weather for you, then an ai recommends you what to wear, its awesome., currently its only in my city
+
+for this project i used various languages, getting the weather via api(thanks open meteo for having an open api) i used python, also for making ai querys to an groq language model(gpt oss 120b i think). then i grabbed that data from

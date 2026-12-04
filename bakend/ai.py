@@ -1,9 +1,18 @@
+
 import os
+import json
 from groq import Groq
 from dotenv import load_dotenv
-import json
+
 load_dotenv()
-client = Groq(api_key=os.getenv("GROQ_API_KEY"))
+
+api_key = os.getenv("GROQ_API_KEY")
+
+if not api_key:
+    raise RuntimeError("GROQ_API_KEY is not configured")
+
+client = Groq(api_key=api_key)
+
 def getai(weatherdata):
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
@@ -29,4 +38,5 @@ def getai(weatherdata):
             }
         ]
     )
+
     return response.choices[0].message.content

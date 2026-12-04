@@ -7,7 +7,7 @@ def forcastget():
 
     #requeriments(api docs said that)
     cache_session = requests_cache.CachedSession(
-        '.cache',
+        "/tmp/weatherfit_cache",
         expire_after=3600
     )
 
@@ -76,6 +76,8 @@ def forcastget():
         }
 
         forcast.append(weather)
+    if not forcast:
+        raise RuntimeError("No forecast data available")
     maxTemp = max(hour["temperature"] for hour in forcast )
     maxRain = max(hour["rainProb"] for hour in forcast)
 

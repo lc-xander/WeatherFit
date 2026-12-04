@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from weather import forcastget
-from ai import getai
+from .weather import forcastget
+from .ai import getai
 
 app = FastAPI()
 

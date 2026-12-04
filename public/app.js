@@ -1,7 +1,7 @@
 const forcastcont = document.getElementById("forecast-container");
 
 async function getWeather() {
-    const response = await fetch("http://127.0.0.1:8000/weather");
+    const response = await fetch("/weather");
 
     const temp = document.getElementById("temp");
     const feelslike = document.getElementById("feelslike");
