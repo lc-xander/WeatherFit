@@ -1,29 +1,32 @@
 import os
 from groq import Groq
 from dotenv import load_dotenv
+import json
 load_dotenv()
 client = Groq(api_key=os.getenv("GROQ_API_KEY"))
 def getai(weatherdata):
     response = client.chat.completions.create(
         model="openai/gpt-oss-120b",
-        tool_choice="none",
         messages=[
             {
                 "role": "system",
                 "content": """
-                you are WeatherFit AI, an assistant specialized
+                You are WeatherFit AI, an assistant specialized
                 in clothing recommendations based on weather.
 
-                use the weather data provided.
-                never invent weather conditions.
-
-                
-                give practical clothing recommendations.
+                Rules:
+                - Always respond in English.
+                - Use only the provided weather data.
+                - Never invent weather conditions.
+                - Do not assume wind, humidity or indoor temperatures.
+                - Give practical clothing recommendations.
+                - Keep responses under 100 words.
                 """
             },
             {
                 "role": "user",
-                "content": str(weatherdata)
+                "content": json.dumps(weatherdata)
             }
         ]
     )
+    return response.choices[0].message.content
