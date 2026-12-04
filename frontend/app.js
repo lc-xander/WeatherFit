@@ -8,7 +8,9 @@ async function getWeather() {
 
     const data = await response.json();
 
-    console.log(data);
+    const airesponse = document.getElementById("ai-response")
+
+    airesponse.textContent = data.ai
 
     temp.textContent = `${data.forcast[0].temperature.toFixed(1)} °C`;
     feelslike.textContent = `Feels like: ${data.forcast[0].feelsLike.toFixed(1)} °C`;
